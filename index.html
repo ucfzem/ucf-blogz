@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes, viewport-fit=cover">
+  <title>🌙 Golden Tech Blog · UcfZem Tech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :root {
+      --bg: #2c2416;
+      --surface: #3b2f1e;
+      --surface-light: #4d3e2a;
+      --border: #6b5a3e;
+      --text: #f8f4e6;
+      --text-muted: #d4c49a;
+      --accent-gold: #d4a843;
+      --accent-yellow: #f3c969;
+      --accent-light: #fae5a0;
+      --btn-bg: #c4943a;
+      --btn-text: #1e180c;
+      --link: #f3c969;
+      --tag-bg: rgba(212, 168, 67, 0.15);
+      --shadow: 0 10px 25px rgba(0,0,0,0.5);
+      --icon-bg: #4d3e2a;
+    }
+
+    body.light-mode {
+      --bg: #faf3e6;
+      --surface: #f5e8d3;
+      --surface-light: #fef9f0;
+      --border: #d9b87c;
+      --text: #3b2c1a;
+      --text-muted: #5e4a31;
+      --accent-gold: #b07d2c;
+      --accent-yellow: #c99f4a;
+      --accent-light: #e6c98a;
+      --btn-bg: #b07d2c;
+      --btn-text: #fff9f0;
+      --link: #8b5e2b;
+      --tag-bg: rgba(176, 125, 44, 0.12);
+      --shadow: 0 10px 25px rgba(140, 100, 30, 0.2);
+      --icon-bg: #f0ddb8;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 1.2rem;
+      flex: 1;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--surface);
+      padding: 0.7rem 1.8rem;
+      border-radius: 3rem;
+      margin: 1.2rem 0 2rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .lang-area {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s;
+      background-color: rgba(255,255,255,0.06);
+      letter-spacing: 0.3px;
+    }
+
+    .lang-btn:hover, .lang-btn.active {
+      background-color: var(--accent-gold);
+      color: #1a1a1a;
+    }
+
+    .flag-icon { font-size: 1.2rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+    .lang-initial { font-weight: 700; margin-left: 2px; }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text);
+      transition: 0.2s;
+    }
+
+    .theme-icon { font-size: 1.1rem; line-height: 1; }
+
+    .blog-header { margin-bottom: 2.5rem; }
+    .blog-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(2.4rem, 7vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--accent-yellow);
+      line-height: 1.2;
+    }
+    .blog-sub { color: var(--text-muted); font-size: 1.1rem; margin-top: 0.5rem; }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.3s;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.4);
+      border-color: var(--accent-gold);
+    }
+
+    .article-img {
+      height: 180px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background-color: var(--surface-light);
+    }
+
+    .article-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+
+    .article-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--accent-yellow);
+      font-weight: 600;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.2rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 0.7rem;
+      width: fit-content;
+    }
+
+    .article-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; line-height: 1.3; }
+    .article-excerpt { color: var(--text-muted); font-size: 0.9rem; flex: 1; margin-bottom: 1rem; }
+    .read-more { font-weight: 600; color: var(--link); display: flex; align-items: center; gap: 0.3rem; font-size: 0.9rem; }
+
+    .links-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      padding: 0.7rem 1.6rem;
+      border-radius: 2.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      margin: 0.3rem 0.3rem 0.3rem 0;
+    }
+
+    .btn:hover { filter: brightness(1.1); }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent-gold);
+      color: var(--accent-yellow);
+    }
+
+    .btn-outline:hover { background: var(--accent-gold); color: #1a1a1a; }
+
+    footer {
+      margin-top: 3rem;
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .top-bar { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+      .articles-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="lang-area">
+        <button class="lang-btn active" data-lang="fr"><span class="flag-icon">🇫🇷</span><span class="lang-initial">FR</span></button>
+        <button class="lang-btn" data-lang="en"><span class="flag-icon">🇬🇧</span><span class="lang-initial">EN</span></button>
+        <button class="lang-btn" data-lang="es"><span class="flag-icon">🇪🇸</span><span class="lang-initial">ES</span></button>
+        <button class="lang-btn" data-lang="ar"><span class="flag-icon">🇲🇦</span><span class="lang-initial">AR</span></button>
+      </div>
+      <div class="theme-toggle" id="themeToggle">
+        <span class="theme-icon">🌙</span>
+        <span>Mode sombre</span>
+      </div>
+    </div>
+
+    <div class="blog-header">
+      <h1 class="blog-title" data-i18n="title">✨ Golden Tech Blog</h1>
+      <p class="blog-sub" data-i18n="subtitle">Intelligence Artificielle · E-Commerce · Culture Digitale</p>
+    </div>
+
+    <div class="articles-grid">
+      <a href="https://ucfzem.github.io/ucfzem-blog/" class="article-card">
+        <div class="article-img" style="background-image: linear-gradient(135deg, #5c4a2e, #2c2416);">🤖</div>
+        <div class="article-body">
+          <span class="article-tag" data-i18n="tag_ai">Intelligence Artificielle</span>
+          <h3 data-i18n="article1_title">Comment automatiser les fiches produit e-commerce avec Next.js + ChatGPT</h3>
+          <p class="article-excerpt" data-i18n="article1_desc">Pipeline complet de création automatique de fiches produit optimisées SEO, du CSV à la publication.</p>
+          <span class="read-more" data-i18n="read_more">Lire l'article →</span>
+        </div>
+      </a>
+
+      <a href="https://500-prompts-ia.vercel.app/" class="article-card">
+        <div class="article-img" style="background-image: linear-gradient(135deg, #8b7a4c, #3b2f1e);">🛒</div>
+        <div class="article-body">
+          <span class="article-tag" data-i18n="tag_ecom">E-Commerce</span>
+          <h3 data-i18n="article2_title">500 Prompts IA Premium — Pack complet pour e-commerce</h3>
+          <p class="article-excerpt" data-i18n="article2_desc">500 prompts organisés en 4 piliers : création, marketing, vente et stratégie. Disponible en 4 langues.</p>
+          <span class="read-more" data-i18n="read_more">Lire l'article →</span>
+        </div>
+      </a>
+
+      <a href="https://guide-freelance.vercel.app/" class="article-card">
+        <div class="article-img" style="background-image: linear-gradient(135deg, #6b5a3e, #4d3e2a);">🚀</div>
+        <div class="article-body">
+          <span class="article-tag" data-i18n="tag_solo">SaaS & Indie</span>
+          <h3 data-i18n="article3_title">Guide Freelance : checklist administrative complète</h3>
+          <p class="article-excerpt" data-i18n="article3_desc">Tout ce qu'il faut savoir pour lancer votre activité freelance en France, en 4 langues.</p>
+          <span class="read-more" data-i18n="read_more">Lire l'article →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="links-section">
+      <h2 style="color: var(--accent-yellow); margin-bottom: 1rem;" data-i18n="resources_title">🔗 Ressources & Projets</h2>
+      <p style="margin-bottom: 1.2rem; color: var(--text-muted);" data-i18n="resources_desc">Explorez nos outils et plateformes multilingues.</p>
+      <a href="https://500-prompts-ia.vercel.app/" class="btn">📤 500 Prompts IA</a>
+      <a href="https://ucfzem.github.io/ucfzem-blog/" class="btn">📖 Blog Tech</a>
+      <a href="https://guide-freelance.vercel.app/" class="btn">🏛️ Guide Freelance</a>
+      <a href="https://elixir-techx.vercel.app/" class="btn">🌐 ElixirTechx</a>
+      <a href="https://ucfzem.github.io/works/" class="btn btn-outline">💼 Tous les projets</a>
+    </div>
+
+    <div style="background: var(--surface); border-radius: 1.5rem; padding: 1.8rem; margin: 1.8rem 0; border: 1px solid var(--border);">
+      <span class="article-tag" style="margin-bottom: 0.8rem;" data-i18n="tag_heritage">🌍 Patrimoine Digital</span>
+      <h3 style="font-size: 1.6rem; margin-bottom: 0.7rem;" data-i18n="feature_title">Tanger d'Antan : un projet multilingue pour préserver la mémoire</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;" data-i18n="feature_desc">Avec des interfaces en français, anglais, espagnol et arabe, ce site propose des photos restaurées et des sliders avant/après du Tanger historique.</p>
+      <a href="https://ucfzem.github.io/works/" class="btn" data-i18n="visit_btn">Visiter le site →</a>
+    </div>
+
+    <footer>
+      <p data-i18n="footer">© 2026 UcfZem Tech · Golden Tech Blog · Construit avec ❤️ depuis un mobile</p>
+      <p style="font-size:0.8rem; margin-top:0.5rem;">🇫🇷 FR · 🇬🇧 EN · 🇪🇸 ES · 🇲🇦 AR</p>
+    </footer>
+  </div>
+
+  <script>
+    const I18N = {
+      fr: {
+        title: "✨ Golden Tech Blog",
+        subtitle: "Intelligence Artificielle · E-Commerce · Culture Digitale",
+        tag_ai: "Intelligence Artificielle",
+        tag_ecom: "E-Commerce",
+        tag_solo: "SaaS & Indie",
+        tag_heritage: "🌍 Patrimoine Digital",
+        article1_title: "Comment automatiser les fiches produit e-commerce avec Next.js + ChatGPT",
+        article1_desc: "Pipeline complet de création automatique de fiches produit optimisées SEO, du CSV à la publication.",
+        article2_title: "500 Prompts IA Premium — Pack complet pour e-commerce",
+        article2_desc: "500 prompts organisés en 4 piliers : création, marketing, vente et stratégie. Disponible en 4 langues.",
+        article3_title: "Guide Freelance : checklist administrative complète",
+        article3_desc: "Tout ce qu'il faut savoir pour lancer votre activité freelance en France, en 4 langues.",
+        read_more: "Lire l'article →",
+        resources_title: "🔗 Ressources & Projets",
+        resources_desc: "Explorez nos outils et plateformes multilingues.",
+        feature_title: "Tanger d'Antan : un projet multilingue pour préserver la mémoire",
+        feature_desc: "Avec des interfaces en français, anglais, espagnol et arabe, ce site propose des photos restaurées et des sliders avant/après du Tanger historique.",
+        visit_btn: "Visiter le site →",
+        footer: "© 2026 UcfZem Tech · Golden Tech Blog · Construit avec ❤️ depuis un mobile",
+        theme_dark: "Mode sombre",
+        theme_light: "Mode clair"
+      },
+      en: {
+        title: "✨ Golden Tech Blog",
+        subtitle: "Artificial Intelligence · E-Commerce · Digital Culture",
+        tag_ai: "Artificial Intelligence",
+        tag_ecom: "E-Commerce",
+        tag_solo: "SaaS & Indie",
+        tag_heritage: "🌍 Digital Heritage",
+        article1_title: "How to automate e-commerce product pages with Next.js + ChatGPT",
+        article1_desc: "Complete pipeline for automatic SEO-optimized product page creation, from CSV to publication.",
+        article2_title: "500 AI Prompts Premium — Complete pack for e-commerce",
+        article2_desc: "500 prompts organized in 4 pillars: creation, marketing, sales and strategy. Available in 4 languages.",
+        article3_title: "Freelancer Guide: complete administrative checklist",
+        article3_desc: "Everything you need to know to start your freelance activity in France, in 4 languages.",
+        read_more: "Read article →",
+        resources_title: "🔗 Resources & Projects",
+        resources_desc: "Explore our multilingual tools and platforms.",
+        feature_title: "Tanger d'Antan: a multilingual project to preserve memory",
+        feature_desc: "With interfaces in French, English, Spanish and Arabic, this site offers restored photos and before/after sliders of historic Tangier.",
+        visit_btn: "Visit site →",
+        footer: "© 2026 UcfZem Tech · Golden Tech Blog · Built with ❤️ from mobile",
+        theme_dark: "Dark mode",
+        theme_light: "Light mode"
+      },
+      es: {
+        title: "✨ Golden Tech Blog",
+        subtitle: "Inteligencia Artificial · E-Commerce · Cultura Digital",
+        tag_ai: "Inteligencia Artificial",
+        tag_ecom: "E-Commerce",
+        tag_solo: "SaaS & Indie",
+        tag_heritage: "🌍 Patrimonio Digital",
+        article1_title: "Cómo automatizar fichas de producto e-commerce con Next.js + ChatGPT",
+        article1_desc: "Pipeline completo de creación automática de fichas optimizadas SEO, del CSV a la publicación.",
+        article2_title: "500 Prompts IA Premium — Pack completo para e-commerce",
+        article2_desc: "500 prompts organizados en 4 pilares: creación, marketing, ventas y estrategia. Disponible en 4 idiomas.",
+        article3_title: "Guide Freelance: checklist administrativa completa",
+        article3_desc: "Todo lo que necesitas saber para lanzar tu actividad freelance en Francia, en 4 idiomas.",
+        read_more: "Leer artículo →",
+        resources_title: "🔗 Recursos y Proyectos",
+        resources_desc: "Explora nuestras herramientas y plataformas multilingües.",
+        feature_title: "Tanger d'Antan: un proyecto multilingüe para preservar la memoria",
+        feature_desc: "Con interfaces en francés, inglés, español y árabe, este sitio ofrece fotos restauradas y sliders antes/después del Tánger histórico.",
+        visit_btn: "Visitar sitio →",
+        footer: "© 2026 UcfZem Tech · Golden Tech Blog · Construido con ❤️ desde móvil",
+        theme_dark: "Modo oscuro",
+        theme_light: "Modo claro"
+      },
+      ar: {
+        title: "✨ مدونة تكنولوجيا الذهب",
+        subtitle: "الذكاء الاصطناعي · التجارة الإلكترونية · الثقافة الرقمية",
+        tag_ai: "الذكاء الاصطناعي",
+        tag_ecom: "التجارة الإلكترونية",
+        tag_solo: "SaaS والمستقلون",
+        tag_heritage: "🌍 التراث الرقمي",
+        article1_title: "كيفية أتمتة صفحات المنتجات الإلكترونية مع Next.js + ChatGPT",
+        article1_desc: "خط أنفاق كامل لإنشاء تلقائي لصفحات منتجات محسنة لمحركات البحث، من CSV إلى النشر.",
+        article2_title: "500 Prompts IA Premium — حزمة كاملة للتجارة الإلكترونية",
+        article2_desc: "500 prompts منظمة في 4 أعمدة: الإنشاء والتسويق والمبيعات والاستراتيجية. متوفرة بـ 4 لغات.",
+        article3_title: "دليل المستقلين: قائمة مراجعة إدارية كاملة",
+        article3_desc: "كل ما تحتاج لمعرفته لبدء نشاطك الحر في فرنسا، بـ 4 لغات.",
+        read_more: "اقرأ المقال ←",
+        resources_title: "🔗 الموارد والمشاريع",
+        resources_desc: "استكشف أدواتنا ومنصاتنا متعددة اللغات.",
+        feature_title: "طنجة العتيق: مشروع متعدد اللغات لحفظ الذاكرة",
+        feature_desc: "بواجهات بالفرنسية والإنجليزية والإسبانية والعربية، يقدم هذا الموقع صوراً مرممة وشرائح قبل/بعد من طنجة التاريخية.",
+        visit_btn: "زيارة الموقع ←",
+        footer: "© 2026 UcfZem Tech · مدونة تكنولوجيا الذهب · صُنع بـ ❤️ من الهاتف",
+        theme_dark: "الوضع الداكن",
+        theme_light: "الوضع الفاتح"
+      }
+    };
+
+    let currentLang = localStorage.getItem('ucf-blogz-lang') || 'fr';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('ucf-blogz-lang', lang);
+      const t = I18N[lang];
+      const isRTL = lang === 'ar';
+
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+      });
+
+      const themeText = document.querySelector('#themeToggle span:last-child');
+      const isDark = !document.body.classList.contains('light-mode');
+      themeText.textContent = isDark ? t.theme_dark : t.theme_light;
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      const icon = toggle.querySelector('.theme-icon');
+      const text = toggle.querySelector('span:last-child');
+      const t = I18N[currentLang];
+      if (document.body.classList.contains('light-mode')) {
+        icon.textContent = '☀️';
+        text.textContent = t.theme_light;
+      } else {
+        icon.textContent = '🌙';
+        text.textContent = t.theme_dark;
+      }
+    });
+
+    applyLang(currentLang);
+  </script>
+</body>
+</html>
